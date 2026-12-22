@@ -18,7 +18,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 LANE_ANGLE = math.radians(45)  # ワールド座標の x 軸から見たレーンの向き
 STAGE_LEN = 6000  # レーンの長さ
 STAGE_HALF = 450  # ステージの幅の半分（v は -STAGE_HALF〜STAGE_HALF）
-LANE_HALF = 170  # 道幅の半分（v が -LANE_HALF〜LANE_HALF の範囲が道）
+LANE_HALF = 150  # 道幅の半分（v が -LANE_HALF〜LANE_HALF の範囲が道）
 TILE = 100  # 地面タイル1枚の大きさ
 
 # --- ステージの配置（すべてレーン座標） ---
@@ -27,13 +27,15 @@ ALLY_TOWERS = [
     650,
     1450,
     2250,
-]  # 自陣タワーの u 座標（v は 0）．手前から順に1本目〜3本目
-ENEMY_TOWERS = [STAGE_LEN - u for u in ALLY_TOWERS]  # 敵陣タワーの u 座標
-BUSHES = [  # ブッシュ（茂み）の範囲 (u0, v0, u1, v1)
-    (1700, 200, 2000, 400),
-    (2600, -400, 2900, -200),
-    (3100, 200, 3400, 400),
-    (4000, -400, 4300, -200),
+]  # 自陣タワーの u 座標（v は 0）．自陣に近い順
+ENEMY_TOWERS = [
+    STAGE_LEN - u for u in ALLY_TOWERS
+]  # 敵陣タワーの u 座標．敵陣に近い順（最初に攻めるのは末尾）
+BUSHES = [  # ブッシュ（茂み）の範囲 (u0, v0, u1, v1)．見た目と一致するようタイルの境目に合わせる
+    (1700, 150, 2000, 350),
+    (2600, -350, 2900, -150),
+    (3100, 150, 3400, 350),
+    (4000, -350, 4300, -150),
 ]
 
 
