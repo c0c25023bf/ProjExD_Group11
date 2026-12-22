@@ -46,6 +46,9 @@ RESPAWN_BASE = 5  # 復活までの基本の待ち時間（秒）
 RESPAWN_PER_DEATH = 2  # 死亡回数が1回増えるごとに延びる時間（秒）
 RESPAWN_PER_MINUTE = 1  # 試合が1分経過するごとに延びる時間（秒）
 RESPAWN_MAX = 40  # 待ち時間の上限（秒）
+CPU_RETREAT_HP = 0.3  # HPがこの割合を下回ると，撤退する
+CPU_RETURN_HP = 0.9 # HPがこの割合まで回復すると，前線に戻る
+CPU_SEARCH_RANGE = 450  # この距離以内の敵に向かう
 
 
 def lane_to_world(u: float, v: float) -> tuple[float, float]:
